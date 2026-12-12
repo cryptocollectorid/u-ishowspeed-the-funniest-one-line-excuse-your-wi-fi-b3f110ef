@@ -1,0 +1,1 @@
+{"description":"One funny line, at most 200 characters: the excuse your Wi-Fi gave for dropping, in the Wi-Fi's own voice.","license":"MIT","name":"u-ishowspeed-the-funniest-one-line-excuse-your-wi-fi-b3f110ef","private":true,"scripts":{"start":"node main.ts"},"type":"module","version":"1.0.0"}
