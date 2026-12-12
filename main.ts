@@ -6,12 +6,26 @@ import { join } from "node:path";
 const line =
   "I didn't drop — your dad unplugged me to vacuum behind the TV, plugged me back into the lamp socket, then blamed Netflix for 'acting shy.'";
 
-if ([...line].length > 200) {
-  throw new Error(`Line is ${[...line].length} characters; limit is 200.`);
+// Runtime guard: the entry must be exactly one non-empty line, at most
+// 200 characters, with no line breaks or padding whitespace. Fail loudly
+// rather than writing an entry that violates the one-line format.
+function assertSingleLine(value: string): void {
+  const length = [...value].length;
+  if (length === 0 || value.trim().length === 0) {
+    throw new Error("Line must not be empty.");
+  }
+  if (length > 200) {
+    throw new Error(`Line is ${length} characters; limit is 200.`);
+  }
+  if (value.includes("\n") || value.includes("\r")) {
+    throw new Error("Line must be a single line (no newline or carriage return).");
+  }
+  if (value !== value.trim()) {
+    throw new Error("Line must not have leading or trailing whitespace.");
+  }
 }
-if (line.includes("\n")) {
-  throw new Error("Line must be a single line.");
-}
+
+assertSingleLine(line);
 
 function writeTo(dir: string): string {
   mkdirSync(dir, { recursive: true });
